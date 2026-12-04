@@ -1,5 +1,6 @@
 {
   lib,
+  mkUpdater,
   flake,
   stdenv,
   buildNpmPackage,
@@ -151,6 +152,7 @@ buildNpmPackage {
 
   passthru = {
     category = "AI Coding Agents";
+    updater = mkUpdater { kind = "script"; };
     native = {
       inherit exploreHarness sparkShell;
     };

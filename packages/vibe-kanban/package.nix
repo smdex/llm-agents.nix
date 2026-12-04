@@ -1,5 +1,6 @@
 {
   lib,
+  mkUpdater,
   stdenv,
   fetchFromGitHub,
   fetchurl,
@@ -146,6 +147,7 @@ rustPlatform.buildRustPackage {
   '';
 
   passthru = {
+    updater = mkUpdater { kind = "script"; };
     category = "Workflow & Project Management";
     inherit frontend;
   };

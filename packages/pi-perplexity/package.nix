@@ -1,5 +1,6 @@
 {
   lib,
+  mkUpdater,
   flake,
   stdenvNoCC,
   bun,
@@ -52,6 +53,7 @@ stdenvNoCC.mkDerivation {
   '';
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
+  passthru.updater = mkUpdater { kind = "script"; };
   passthru.category = "Utilities";
   passthru.bunDeps = bunDeps;
   meta = {
