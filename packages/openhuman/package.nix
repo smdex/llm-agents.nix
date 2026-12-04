@@ -1,5 +1,6 @@
 {
   lib,
+  mkUpdater,
   flake,
   stdenv,
   runCommand,
@@ -285,5 +286,6 @@ stdenv.mkDerivation {
   passthru = compiled.passthru // {
     inherit pnpmDeps;
     unwrapped = compiled;
+    updater = mkUpdater { kind = "script"; };
   };
 }
