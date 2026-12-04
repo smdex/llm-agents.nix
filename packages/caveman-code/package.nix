@@ -1,5 +1,7 @@
 {
   lib,
+  mkUpdater,
+  nodejs,
   flake,
   buildNpmPackage,
   fetchurl,
@@ -76,6 +78,10 @@ buildNpmPackage rec {
   versionCheckProgramArg = "--version";
 
   passthru.category = "AI Coding Agents";
+  passthru.updater = mkUpdater {
+    kind = "script";
+    tools = [ nodejs ];
+  };
 
   meta = with lib; {
     description = "Open-source coding agent with a terminal UI";

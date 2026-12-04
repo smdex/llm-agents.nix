@@ -11,8 +11,8 @@
   versionCheckHook,
   cacert,
   callPackage,
-  librusty_v8 ? callPackage ../goose-cli/librusty_v8.nix {
-    inherit (callPackage ../goose-cli/fetchers.nix { }) fetchLibrustyV8;
+  librusty_v8 ? callPackage ./librusty_v8.nix {
+    inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
   },
 }:
 
