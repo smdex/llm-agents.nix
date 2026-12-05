@@ -9,16 +9,16 @@
 
 buildGoModule.override { go = go_1_26; } rec {
   pname = "lazyskills";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "alvinunreal";
     repo = "lazyskills";
     tag = "v${version}";
-    hash = "sha256-sYymHgpUI5/cX1aYEZqibsdXiD9LmCr8GHqoAgEZiNU=";
+    hash = "sha256-lcfSoHIRjT3+YPPY3Zue5yd8Cij/Ca8nkvE/w95Nbq0=";
   };
 
-  vendorHash = "sha256-JBia588EtY89+vVGUiOyGwLD+rDqBwa2s/jjtd55DE0=";
+  vendorHash = "sha256-fa+yvh5CTyIx66he/rrrU0tTBOuzjuW5GTiYZpXomgI=";
 
   subPackages = [ "cmd/lazyskills" ];
 
