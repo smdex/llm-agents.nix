@@ -8,13 +8,13 @@
 
 python3.pkgs.buildPythonApplication rec {
   pname = "loopx";
-  version = "2.3.0";
+  version = "2.4.1";
   pyproject = true;
 
   # PyPI distributions include the validated chat frontend required at build time.
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-IuFG88vEo3v2bfF3inXKcsRUnCsnFFWTdCmBzvqGK/4=";
+    hash = "sha256-eSkywEaUgyevS1TOzIP4kGEQuDTKp9ZCiVqrfrtn8i4=";
   };
 
   build-system = with python3.pkgs; [
