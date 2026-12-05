@@ -12,16 +12,16 @@
 # gitignored), so `cargo build` picks them up as-is.
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rookery";
-  version = "0.1.14";
+  version = "0.1.16";
 
   src = fetchFromGitHub {
     owner = "lance0";
     repo = "rookery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K/byotIr3BNsCUOaZiKj/vyyasgTQSZzhYvVQnwogmM=";
+    hash = "sha256-JSSu7dJM3Y+44J+dEatkDx/uKDB4fP00TJ1nyDwY6zI=";
   };
 
-  cargoHash = "sha256-W3JNmJsIOOxrgoSgaFJLS6KoB0Pi2WQrxnYtxa2K9Rw=";
+  cargoHash = "sha256-EnVW5/d2nKKWroIgPL/nbV/FAesmMEC3KMMvnIHvJxM=";
 
   # Tests spawn helper processes and shell out to sqlite3 (see
   # rookery_engine::integrity), which is not available in the sandbox.
