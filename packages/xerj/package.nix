@@ -9,6 +9,7 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  sqlite,
   zstd,
   git,
   makeWrapper,
@@ -66,9 +67,25 @@ rustPlatform'.buildRustPackage rec {
   buildInputs = [
     openssl
     zstd
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
   env.OPENSSL_NO_VENDOR = "1";
+  # The pinned unwrapped rustc bakes no nixpkgs rpaths, so test binaries
+  # can't locate the system libs they link at build time.
+  env.LD_LIBRARY_PATH = lib.makeLibraryPath [
+    openssl
+    zstd
+    sqlite
+    stdenv.cc.cc.lib
+  ];
+
+  # tikv-jemalloc-sys must build its vendored static jemalloc; nixpkgs'
+  # cargo-use-system-libs hook points JEMALLOC_OVERRIDE at a sentinel path
+  # that tikv-jemalloc-sys rejects (same workaround as nixpkgs deltalake).
+  postConfigure = ''
+    unset JEMALLOC_OVERRIDE
+  '';
 
   postInstall = ''
     wrapProgram $out/bin/xerj --prefix PATH : ${lib.makeBinPath [ git ]}

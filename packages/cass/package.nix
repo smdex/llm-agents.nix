@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   flake,
   rustPlatform,
   fetchFromGitHub,
@@ -8,6 +9,7 @@
   zstd,
   perl,
   lld,
+  formatelf,
   versionCheckHook,
   versionCheckHomeHook,
 }:
@@ -57,7 +59,8 @@ rustPlatform.buildRustPackage rec {
     pkg-config
     perl
     lld
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ formatelf ];
   buildInputs = [
     openssl
     zstd
