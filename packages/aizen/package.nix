@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "aizen";
-  version = "0.7.13";
+  version = "0.7.14";
 
   src = fetchFromGitHub {
     owner = "talmetis-labs";
     repo = "aizen";
     tag = "v${version}";
-    hash = "sha256-FyFJmCcVcmkrgbPu7pTXgpkwUUjbbBlTFPRGtUtR6MU=";
+    hash = "sha256-JT0eVYwIHTJHRjlN+pvjc+oaePAuPoVSnto9EcE3ucw=";
   };
 
-  cargoHash = "sha256-1H91KqaADJlRPvDrG+2yNB/5FapgfdadKnj9txnN2uo=";
+  cargoHash = "sha256-xS1DTxmwwS7jzmO3XWzmVbw5oiV5Szxp0Gwig0RaQZQ=";
 
   # Upstream seeds prompt obfuscation from the build clock; keep builds reproducible.
   postPatch = ''
