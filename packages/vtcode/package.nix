@@ -55,6 +55,12 @@ rustPlatform.buildRustPackage rec {
 
   env.CARGO_BUILD_JOBS = "4";
 
+  # nixpkgs' cargo-use-system-libs hook forces AWS_LC_SYS_USE_SYSTEM=1, but
+  # no system AWS-LC is in buildInputs; let aws-lc-sys build from source.
+  postConfigure = ''
+    unset AWS_LC_SYS_USE_SYSTEM
+  '';
+
   doCheck = false;
 
   doInstallCheck = true;
