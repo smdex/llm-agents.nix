@@ -3,23 +3,22 @@
 # update-fork,auto-merge}.yml without modifying them; all logic lives in
 # scripts/ci.
 #
-# Runs main sync/update/merge, then chiki rebase/update/merge, on the
+# Runs main sync/update/merge, then mirror, on the
 # protected default branch for schedules and manual web pipelines only.
 # The pipeline commit must already contain the chiki-capable scripts.
 # MR validation runs without maintenance credentials.
 #
-# Configure masked, protected GL_TOKEN and GL_CHIKI_TOKEN variables scoped to
-# main-maintenance and chiki-maintenance respectively. Each needs API/push
-# permissions for its branch and update MRs.
-# FORK_UPDATE_PACKAGES and CHIKI_UPDATE_PACKAGES optionally select packages
-# for each branch; otherwise detect fork-only and chiki-modified packages.
-# MERGE_WAIT_TIMEOUT defaults to 0 in GitLab CI to avoid blocking its runner.
-# A shared resource group serializes jobs, not entire pipelines. A protected
-# maintenance/chiki-base branch records the last main incorporated by chiki.
+# Configure a masked, protected GL_TOKEN variable (API/push for the default
+# branch and update MRs), scoped to the main-maintenance environment.
+# FORK_UPDATE_PACKAGES optionally selects packages; otherwise detect
+# fork-only packages. MERGE_WAIT_TIMEOUT defaults to 0 in GitLab CI.
+# A shared resource group serializes jobs, not entire pipelines.
+# The chiki rebase/update/merge jobs are parked on the separate
+# 'chiki-maintenance' manual pipeline (see chiki/.gitlab-ci.yml); chiki
+# itself is stale pending a paseo/jcode refresh.
 stages:
   - validate
   - main
-  - chiki
   - mirror
 workflow:
   rules:
@@ -122,40 +121,10 @@ merge-update-mrs:
     exit_codes: [3]
   script:
     - ./scripts/ci/merge_update_mrs.py
-rebase-chiki:
-  extends: .chiki-maintenance
-  stage: chiki
-  needs: ["merge-update-mrs"]
-  variables:
-    SYNC_BRANCH: chiki
-  script:
-    - ./scripts/ci/sync-upstream.sh
-update-chiki-packages:
-  extends: [.chiki-maintenance, .update-packages]
-  stage: chiki
-  needs: ["rebase-chiki"]
-  variables:
-    UPDATE_BRANCH: chiki
-  before_script:
-    - !reference [default, before_script]
-    - export GL_TOKEN="${GL_CHIKI_TOKEN:?GL_CHIKI_TOKEN is required}"
-    - nix shell nixpkgs#git --command git fetch origin "+refs/heads/main:refs/remotes/origin/main" "+refs/heads/chiki:refs/remotes/origin/chiki"
-merge-chiki-update-mrs:
-  extends: .chiki-maintenance
-  tags: [usa-docker-ci-control]
-  stage: chiki
-  needs: ["update-chiki-packages"]
-  allow_failure:
-    exit_codes: [3]
-  variables:
-    DEFAULT_BRANCH: chiki
-    MERGE_WAIT_TIMEOUT: "1800"
-  script:
-    - ./scripts/ci/merge_update_mrs.py
 mirror-github:
   extends: .main-maintenance
   stage: mirror
-  needs: ["merge-chiki-update-mrs"]
+  needs: ["merge-update-mrs"]
   variables:
     GITLAB_MIRROR_URL: "$CI_PROJECT_URL.git"
     GITHUB_MIRROR_URL: "https://github.com/smdex/llm-agents.nix.git"
