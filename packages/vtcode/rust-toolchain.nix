@@ -9,19 +9,19 @@
 
 # VTCode requires this stable release before nixpkgs provides it.
 let
-  version = "1.100.0";
+  version = "1.100.1";
   target = stdenv.hostPlatform.rust.rustcTarget;
   hashes = {
-    x86_64-linux = "sha256-mO5r7CQOHP6UTxfnCSQS3F724AhIS7ZoxpNtNafRWs0=";
-    aarch64-linux = "sha256-oh9qIYGN8HweLnrdtXCvVESz+p3WHjogf0+xxaXmZck=";
-    aarch64-darwin = "sha256-aLpyn+IN8PdDCe9V/75Rj8mCF38ydlGwYRLvEejh3g0=";
+    x86_64-linux = "sha256-zw0dwA28zAvGPsC9s9qLr+Ppacs/v6NtxeYgVGelD+o=";
+    aarch64-linux = "sha256-SA/lJyfOc3Lwsll8JORiuz8l0dxTSgXD4APPclTmkVM=";
+    aarch64-darwin = "sha256-0++GucJ1h0l0hYJNjUhRRsZ1kEHG80PoH5YiE7PqZ1I=";
   };
 in
 stdenv.mkDerivation {
   pname = "rust-vtcode";
   inherit version;
   src = fetchurl {
-    url = "https://static.rust-lang.org/dist/2026-11-12/rust-${version}-${target}.tar.xz";
+    url = "https://static.rust-lang.org/dist/2026-11-27/rust-${version}-${target}.tar.xz";
     hash = hashes.${stdenv.hostPlatform.system};
   };
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ patchelf ];
