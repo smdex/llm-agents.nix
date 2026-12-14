@@ -5,6 +5,7 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  zstd,
   perl,
   lld,
   versionCheckHook,
@@ -24,16 +25,27 @@ rustPlatform.buildRustPackage rec {
 
   cargoHash = "sha256-ImMhI9HzWfN0BjGI8vB6ihW/bmdFK6rzT1aVOSrrpX8=";
 
-  # Dependencies are now registry crates. Patch the extracted vendor tree,
-  # retaining the scalar fallback for intrinsics unsupported by stable Rust.
+  # frankensearch (git dep in 0.12.0) declares workspace member
+  # tools/optimize_params with a path dependency (../../../fast_cmaes) that
+  # escapes its git tree, which breaks `cargo metadata` and therefore
+  # vendoring; drop that member from a writable copy of the staging tree
+  # before running the vendor tool. It is a dev tool, not a dependency of the
+  # crates cass builds. No-op for lockfiles without that workspace.
   cargoDeps =
     (rustPlatform.fetchCargoVendor {
       inherit src;
       hash = cargoHash;
       name = "cass-${version}-vendor";
     }).overrideAttrs
-      (old: {
-        buildCommand = old.buildCommand + ''
+      (_old: {
+        buildCommand = ''
+          patchedStaging="$TMPDIR/vendor-staging"
+          mkdir -p "$patchedStaging"
+          cp -r "$vendorStaging"/. "$patchedStaging"/
+          chmod -R u+w "$patchedStaging"
+          find "$patchedStaging/git" -maxdepth 2 -name Cargo.toml \
+            -exec sed -i '/"tools\/optimize_params"/d' {} +
+          fetch-cargo-vendor-util create-vendor "$patchedStaging" "$out"
           frankentorchKernel=$(find "$out" -path '*/frankentorch-kernel-cpu-*/src/lib.rs' -print -quit)
           test -n "$frankentorchKernel"
           sed -i '/if std::arch::is_x86_feature_detected!("avx512vnni")/i\        #[cfg(any())]' "$frankentorchKernel"
@@ -46,7 +58,10 @@ rustPlatform.buildRustPackage rec {
     perl
     lld
   ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    zstd
+  ];
 
   # Upstream requires nightly Rust. RUSTC_BOOTSTRAP enables the one nightly
   # asupersync feature needed by the locked dependency graph on nixpkgs Rust.

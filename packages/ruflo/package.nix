@@ -144,6 +144,11 @@ buildNpmPackage rec {
 
   passthru = {
     category = "AI Coding Agents";
+    # Ruflo's package-lock.json ships @claude-flow/* entries without resolved
+    # URLs or integrity, which the npm fetcher cannot vendor; re-enable when
+    # upstream publishes a lockfile the fetcher accepts.
+    # ponytail: hard ceiling — ruflo stays at 3.77.2 until upstream fixes the lockfile
+    skipUpdate = true;
     inherit nativeDeps;
   };
 
