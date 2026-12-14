@@ -35,17 +35,17 @@ let
 in
 rustPlatform'.buildRustPackage rec {
   pname = "xerj";
-  version = "1.0.0-rc.102";
+  version = "1.0.0-rc.107";
 
   src = fetchFromGitHub {
     owner = "xerj-org";
     repo = "xerj";
     tag = "v${version}";
-    hash = "sha256-hACHohJJ4FCNXP13X16sy7IxiX6KAPi/clp+AIzTNTc=";
+    hash = "sha256-bU3co7uO6FuJRyyee+3KlV47TOjIOGuRtsA30f3//BA=";
   };
 
   sourceRoot = "source/engine";
-  cargoHash = "sha256-SNP9oR3WRsoe26hePiQliiFegyl/i1rADgXPRxnL91w=";
+  cargoHash = "sha256-4o4/foLdYf6lro1Kw0MyEkTKmNcsdmUq8padZLfcO+Y=";
 
   cargoBuildFlags = [
     "-p"
