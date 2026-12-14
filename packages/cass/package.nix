@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "cass";
-  version = "0.11.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "Dicklesworthstone";
     repo = "coding_agent_session_search";
     tag = "v${version}";
-    hash = "sha256-2WNdm6p/GkxNXC4VNbPzADIoLWjXlPCiWS235OaKiiI=";
+    hash = "sha256-8bVmjffA6aE7kGFIIAjwnxcQ/UkipxBF6g0SI9+OWbM=";
   };
 
-  cargoHash = "sha256-ImMhI9HzWfN0BjGI8vB6ihW/bmdFK6rzT1aVOSrrpX8=";
+  cargoHash = "sha256-4jdgatp6z8Qwhyf3LEob0IA7HdVbvnnJu6W/ounr3/Q=";
 
   # frankensearch (git dep in 0.12.0) declares workspace member
   # tools/optimize_params with a path dependency (../../../fast_cmaes) that
