@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sleepytoken";
-  version = "1.0.4";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "erkamyaman";
     repo = "sleepytoken";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QT+9+KZhVSZ3ru0/wi12sWdkyvtudK2UvKCNS9aXPvE=";
+    hash = "sha256-JQuJSQbfMRe2nM0eQFWZzxfEXUpfTrYu4SaBxGO7jYI=";
   };
 
-  cargoHash = "sha256-3CnUsTsDqcQq7QjbmUKBiATNghzpYFlSQU1aedAhsdA=";
+  cargoHash = "sha256-CBrj/FZfA5+a8LwR3dJSAU7O7pWuAE3i2+Z94X7NFlM=";
 
   nativeBuildInputs = [ makeWrapper ];
   nativeCheckInputs = [ git ];
