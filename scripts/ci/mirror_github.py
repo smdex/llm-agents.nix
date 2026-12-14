@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
-BRANCHES = ("main", "chiki")
+BRANCHES = ("main",)
 
 
 def git(repo: Path, *args: str, env: dict[str, str] | None = None) -> str:
@@ -77,14 +77,7 @@ def mirror(gitlab: str, github: str, env: dict[str, str]) -> None:
             )
 
         source, markers, intents = fetch_source()
-        git(
-            repo,
-            "merge-base",
-            "--is-ancestor",
-            source["main"],
-            source["chiki"],
-            env=env,
-        )
+        # chiki is parked: no longer mirrored or required to contain main.
         git(
             repo,
             "fetch",
