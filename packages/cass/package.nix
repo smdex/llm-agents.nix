@@ -64,7 +64,8 @@ rustPlatform.buildRustPackage rec {
   buildInputs = [
     openssl
     zstd
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
 
   # Upstream requires nightly Rust. RUSTC_BOOTSTRAP enables the one nightly
   # asupersync feature needed by the locked dependency graph on nixpkgs Rust.
