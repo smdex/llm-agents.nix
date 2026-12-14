@@ -2158,6 +2158,16 @@ Nix packages for AI coding agents and development tools. Automatically updated d
 
 </details>
 <details>
+<summary><strong>sleepytoken</strong> - Run coding agents on ideas from your notes using spare quota</summary>
+
+- **Source**: source
+- **License**: MIT
+- **Homepage**: https://github.com/erkamyaman/sleepytoken
+- **Usage**: `nix run github:numtide/llm-agents.nix#sleepytoken -- --help`
+- **Nix**: [packages/sleepytoken/package.nix](packages/sleepytoken/package.nix)
+
+</details>
+<details>
 <summary><strong>sub2api</strong> - AI API gateway platform for distributing and managing AI subscription API quotas</summary>
 
 - **Source**: source
