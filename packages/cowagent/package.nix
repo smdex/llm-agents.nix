@@ -9,14 +9,14 @@
 
 python3.pkgs.buildPythonApplication rec {
   pname = "cowagent";
-  version = "2.3.0";
+  version = "2.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zhayujie";
     repo = "CowAgent";
     tag = version;
-    hash = "sha256-uuUJB8fdnzqQA0v3uULDEJGj4AJ17nAbZrHU2oo/yrw=";
+    hash = "sha256-5OegqmuSF0xhfNbKnaayLGnIYHRN2RNoEx2WA+zaYHw=";
   };
 
   postPatch = ''
