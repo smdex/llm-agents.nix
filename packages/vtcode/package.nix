@@ -23,16 +23,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "vtcode";
-  version = "0.191.1";
+  version = "0.192.0";
 
   src = fetchFromGitHub {
     owner = "vinhnx";
     repo = "vtcode";
     tag = version;
-    hash = "sha256-kwdI5MYr3j/3gguBBoN9iWKwSBFSLBGrKhXITjZfIoQ=";
+    hash = "sha256-4QqWBSx5CSy7vG8qahaT8Zkwlx8Tdq2j4FVP7Hf+F5g=";
   };
 
-  cargoHash = "sha256-oqieOOYOAwhCOg/XILzWglHWmhRXounIUQENsrg/PAA=";
+  cargoHash = "sha256-dH0XY1QEbjUAGrFCrSAi1eg83QgF9J3KyLbyc6VVOpE=";
 
   cargoBuildFlags = [
     "--bin"
