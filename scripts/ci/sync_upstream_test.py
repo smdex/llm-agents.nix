@@ -372,6 +372,18 @@ class SyncTest(unittest.TestCase):
             "upstream edit",
         )
 
+    def test_upstream_deleted_discovery_keeps_fork_updater(self) -> None:
+        self.commit(self.fork, ".github/ci/discovery.py", "base\n")
+        self.git(self.fork, "push", "-q", "origin", "main")
+        self.git(self.upstream, "pull", "-q", str(self.origin), "main")
+        self.commit(self.fork, ".github/ci/discovery.py", "fork version\n")
+        self.git(self.fork, "push", "-q", "origin", "main")
+        self.git(self.upstream, "rm", "-q", ".github/ci/discovery.py")
+        self.git(self.upstream, "commit", "-qm", "remove discovery")
+        result = self.sync()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git(self.origin, "show", "main:.github/ci/discovery.py"), "fork version")
+
     def test_unexpected_conflict_aborts_without_remote_change(self) -> None:
         self.commit(self.fork, "config.txt", "fork edit\n")
         self.git(self.fork, "push", "-q", "origin", "main")

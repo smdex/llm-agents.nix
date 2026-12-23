@@ -210,6 +210,15 @@ resolve_rebase_conflicts() {
 
     while IFS= read -r path; do
       case "$path" in
+      .github/ci/discovery.py)
+        # The fork updater still consumes this file after upstream removed it.
+        if [[ $(git ls-files -u -- "$path" | awk '{print $3}' | sort | tr '\n' ' ') != "1 3 " ]]; then
+          echo "ERROR: unexpected discovery.py conflict; refusing automatic resolution" >&2
+          return 1
+        fi
+        git checkout --theirs -- "$path"
+        git add -- "$path"
+        ;;
       README.md | packages/*)
         # During a rebase, --ours is upstream. Package files
         # already present upstream are authoritative; README is
